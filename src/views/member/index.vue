@@ -273,8 +273,9 @@ const updateMemberDrawerState = ref<DrawerState>({
   isOpen: false,
   width: computed(() => (useAppStore().device === 'mobile') ? '90%' : '45%'),
   openDrawer: (member: Member) => {
+    // 每次都換成新物件, 表單才會重新帶入目前這位會員的資料
+    updateMemberForm.value = { ...member }
     updateMemberDrawerState.value.isOpen = true
-    Object.assign(updateMemberForm, member)
   },
   closeDrawer: () => {
     updateMemberDrawerState.value.isOpen = false
@@ -283,7 +284,7 @@ const updateMemberDrawerState = ref<DrawerState>({
 
 //編輯的表單元素本身
 
-let updateMemberForm = reactive<Member>({
+const updateMemberForm = ref<Member>({
   memberId: "",
   email: "",
   chineseName: "",

@@ -56,6 +56,14 @@
           <el-input v-model="updateFormData.receipt" />
         </el-form-item> -->
 
+        <el-form-item label="學會會員編號" prop="organizationNumber">
+          <el-input v-model="updateFormData.organizationNumber" />
+        </el-form-item>
+
+        <el-form-item label="專業證照號碼" prop="professionalNumber">
+          <el-input v-model="updateFormData.professionalNumber" />
+        </el-form-item>
+
         <el-form-item label="會員類別">
           <el-input v-model="memberEnums[props.memberData.category]" disabled />
         </el-form-item>
@@ -111,6 +119,8 @@ const updateFormData = ref<PutMemberForAdminInterface>({
   phone: null,
   remark: null,
   receipt: null,
+  organizationNumber: null,
+  professionalNumber: null,
   food: '',
   foodTaboo: '',
 })
@@ -134,12 +144,14 @@ watch(
         phone: newVal.phone,
         remark: newVal.remark,
         receipt: newVal.receipt,
+        organizationNumber: newVal.organizationNumber,
+        professionalNumber: newVal.professionalNumber,
         food: newVal.food,
         foodTaboo: newVal.foodTaboo,
       }
     }
   },
-  { immediate: true, deep: true }
+  { immediate: true }
 );
 
 const handleUpdateSubmit = (formEl: FormInstance | undefined) => {
@@ -147,7 +159,6 @@ const handleUpdateSubmit = (formEl: FormInstance | undefined) => {
   formEl.validate((valid: boolean) => {
     if (valid) {
       emits('updateMember', updateFormData.value);
-      updateFormRef.value?.resetFields();
     } else {
       ElMessage.error('表單驗證失敗，請檢查輸入內容');
     }

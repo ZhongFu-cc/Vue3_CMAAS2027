@@ -10,6 +10,8 @@ export interface Member {
   lastName: string;
   country: string;
   remitAccountLast5?: string | null;
+  organizationNumber?: string | null;
+  professionalNumber?: string | null;
   affiliation: string;
   jobTitle: string;
   phone: string;
@@ -42,6 +44,8 @@ export interface PutMemberForAdminInterface {
   phone: string | null;
   remark: string | null;
   receipt: string | null;
+  organizationNumber: string | null;
+  professionalNumber: string | null;
   food: string;
   foodTaboo: string;
 }
